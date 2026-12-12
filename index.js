@@ -8,7 +8,8 @@ http.createServer(function (req, res) {
       res.write(fs.readFileSync("."+req.url.replaceAll("%20"," "), {encoding: 'binary'}))
       return res.end()
     }
-    if (req.url.includes(".js") && (!req.url.includes("n64.js")&&!req.url.includes("ds.js"))) {
+    //if(req.url.includes("embedv2")){throw new Error ("needed")}
+    if (req.url.includes(".js") && (!req.url.includes("n64.js")&&!req.url.includes("ds.js")&&!req.url.includes("libretro.js"))) {
       throw new Error(req.url);
     }else if (req.url.includes(".js")){
     }
@@ -56,4 +57,4 @@ http.createServer(function (req, res) {
     }
   }
   return res.end();
-}).listen(8080);
+}).listen(7090);

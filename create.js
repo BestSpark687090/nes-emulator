@@ -49,6 +49,8 @@ function everything() {
       console.log("\x1b[" + i + "A");
       // console.log("\x1b[2K")
     }
+    //NEW 2026: clear from here to end of screen
+    console.log("\x1b[0J")
     // console.clear()
 
     inDialog = true;
@@ -86,9 +88,9 @@ function everything() {
       );
     } else if (ext == ".md" || ext == "bin") {
       core = "genesis_plus_gx";
-    } else if (false) {
-      //(ext == "zip") {
-      // core = "mame2003_plus";
+    } else if //(false) {
+      (ext == "zip") {
+       core = "fbalpha_cps2";
     } else if (ext == "smc" || ext == "sfc") {
       core = "snes9x";
     } else if (ext == "z64" || ext == "nds" || ext == "zip") {

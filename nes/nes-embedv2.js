@@ -3,8 +3,9 @@
 // we get the name from the url and yeoink it
 let romN = location.href.split("?rom=");
 let coreN = location.href.split("&core=");
+let coreNF = coreN[1] ?? "";
 let isN64 = (coreN[1] ?? "").includes("n64");
-let isDS = (coreN[1] ?? "").includes("ds");
+let isDS = (coreN[1] ?? "").includes("ds") || coreNF.includes("libretro");
 // let rom;
 // if (romN.length > 1) {
 //   //nes_load_url("nes-canvas", "/example/" + romN[1]);
@@ -67,15 +68,17 @@ let nostalgist = await Nostalgist.prepare({
   },
   resolveCoreJs(core) {
     if (isN64 || isDS) {
+      alert("corejs is being grabbed...")
       return `/cores/${core}.js`;
     }
-    return `https://cdn.jsdelivr.net/gh/arianrhodsandlot/retroarch-emscripten-build@v1.16.0/retroarch/${core}_libretro.js`;
+    return `https://cdn.jsdelivr.net/gh/arianrhodsandlot/retroarch-emscripten-build@v1.22.0/retroarch/${core}_libretro.js`;
   },
   resolveCoreWasm(core) {
     if (isN64 || isDS) {
+      alert("corewasm is being grabbed...");
       return `/cores/${core}.wasm`;
     }
-    return `https://cdn.jsdelivr.net/gh/arianrhodsandlot/retroarch-emscripten-build@v1.16.0/retroarch/${core}_libretro.wasm`;
+    return `https://cdn.jsdelivr.net/gh/arianrhodsandlot/retroarch-emscripten-build@v1.22.0/retroarch/${core}_libretro.wasm`;
   },
 });
 let huh = document.addEventListener("click", async function () {

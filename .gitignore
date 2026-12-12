@@ -4,3 +4,16 @@
 /local-roms
 /node_modules
 /tmp
+
+# logs / scratch
+nohup.out
+wget-log
+*.save
+
+# too big for GitHub (>100MB)
+nes/roms/Guilty Gear XX Accent Core Plus (USA).cso
+nes/roms/Guilty Gear XX Accent Core Plus (USA).iso
+nes/roms/Guilty Gear XX Accent Core.7z
+nes/roms/Guilty Gear XX Accent Core.dat
+nes/roms/ssf2.zip
+urls/Guilty Gear XX Accent Core.dat.html
